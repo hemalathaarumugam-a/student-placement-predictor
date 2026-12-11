@@ -1,0 +1,78 @@
+<div class="compare-mini-form">
+    <div class="form-grid">
+        <div class="form-group">
+            <label>CGPA</label>
+            <input type="number" class="cgpa" min="0" max="10" step="0.01" placeholder="8.0" value="7.5">
+        </div>
+        <div class="form-group">
+            <label>Branch</label>
+            <select class="branch">
+                {% for b in meta.branches %}
+                <option value="{{ b }}">{{ b }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>College Tier</label>
+            <select class="college_tier">
+                {% for t in meta.college_tiers %}
+                <option value="{{ t }}">{{ t }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Internships</label>
+            <input type="number" class="internships_count" min="0" max="10" placeholder="1" value="1">
+        </div>
+        <div class="form-group">
+            <label>Projects</label>
+            <input type="number" class="projects_count" min="0" max="20" placeholder="3" value="2">
+        </div>
+        <div class="form-group">
+            <label>Certifications</label>
+            <input type="number" class="certifications_count" min="0" max="20" placeholder="2" value="1">
+        </div>
+        <div class="form-group">
+            <label>Coding Skill (1-10)</label>
+            <input type="number" class="coding_skill_score" min="1" max="10" step="0.1" placeholder="7" value="6">
+        </div>
+        <div class="form-group">
+            <label>Mock Interview (1-10)</label>
+            <input type="number" class="mock_interview_score" min="1" max="10" step="0.1" placeholder="6" value="6">
+        </div>
+        <div class="form-group">
+            <label>Aptitude (1-10)</label>
+            <input type="number" class="aptitude_score" min="1" max="10" step="0.1" placeholder="6" value="6">
+        </div>
+        <div class="form-group">
+            <label>Communication (1-10)</label>
+            <input type="number" class="communication_skill_score" min="1" max="10" step="0.1" placeholder="6" value="6">
+        </div>
+        <div class="form-group">
+            <label>Logical Reasoning (1-10)</label>
+            <input type="number" class="logical_reasoning_score" min="1" max="10" step="0.1" placeholder="6" value="6">
+        </div>
+        <div class="form-group">
+            <label>Backlogs</label>
+            <input type="number" class="backlogs" min="0" max="20" placeholder="0" value="0">
+        </div>
+        <div class="form-group">
+            <label>GitHub Repos</label>
+            <input type="number" class="github_repos" min="0" max="100" placeholder="5" value="3">
+        </div>
+        <div class="form-group">
+            <label>Attendance %</label>
+            <input type="number" class="attendance_percentage" min="0" max="100" step="0.1" placeholder="85" value="80">
+        </div>
+    </div>
+    <!-- Hidden defaults -->
+    <input type="hidden" class="age" value="21">
+    <input type="hidden" class="gender" value="Male">
+    <input type="hidden" class="hackathons_participated" value="1">
+    <input type="hidden" class="linkedin_connections" value="100">
+    <input type="hidden" class="extracurricular_score" value="5">
+    <input type="hidden" class="leadership_score" value="5">
+    <input type="hidden" class="volunteer_experience" value="No">
+    <input type="hidden" class="sleep_hours" value="7">
+    <input type="hidden" class="study_hours_per_day" value="4">
+</div>

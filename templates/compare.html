@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}PlaceIQ – Compare Profiles{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>⚖️ Compare Two Profiles</h1>
+    <p>Enter two student profiles side-by-side and compare their placement predictions.</p>
+</div>
+
+<div class="compare-layout">
+    <!-- Profile 1 -->
+    <div class="card compare-card">
+        <div class="card-header profile1-header">
+            <h2>👤 Profile A</h2>
+        </div>
+        <div id="form1">
+            {% include "partials/compare_form.html" with context %}
+        </div>
+    </div>
+
+    <!-- VS divider -->
+    <div class="vs-divider"><span>VS</span></div>
+
+    <!-- Profile 2 -->
+    <div class="card compare-card">
+        <div class="card-header profile2-header">
+            <h2>👥 Profile B</h2>
+        </div>
+        <div id="form2">
+            {% include "partials/compare_form.html" with context %}
+        </div>
+    </div>
+</div>
+
+<div class="compare-btn-row">
+    <button class="btn-predict" onclick="runCompare()">
+        <span>⚖️</span> Compare Profiles
+    </button>
+</div>
+
+<!-- Results -->
+<div id="compareResults" style="display:none" class="compare-results">
+    <div class="charts-grid-2">
+        <div class="card chart-card">
+            <h3>🎯 Placement Probability</h3>
+            <canvas id="compareProbaChart" height="250"></canvas>
+        </div>
+        <div class="card chart-card">
+            <h3>💰 Expected Salary (LPA)</h3>
+            <canvas id="compareSalaryChart" height="250"></canvas>
+        </div>
+    </div>
+    <div class="charts-grid-2">
+        <div class="card chart-card">
+            <h3>📡 Profile A – Skill Radar</h3>
+            <canvas id="radarA" height="280"></canvas>
+        </div>
+        <div class="card chart-card">
+            <h3>📡 Profile B – Skill Radar</h3>
+            <canvas id="radarB" height="280"></canvas>
+        </div>
+    </div>
+    <div id="compareVerdict" class="card verdict-card"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const META = {{ meta | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+{% endblock %}

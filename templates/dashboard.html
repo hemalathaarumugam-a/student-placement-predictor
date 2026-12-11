@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}PlaceIQ – Dataset Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📊 Dataset Dashboard</h1>
+    <p>Insights from <strong>{{ stats.total_students | int | string | replace("100000","1,00,000") }}</strong> student records</p>
+</div>
+
+<!-- KPI cards -->
+<div class="kpi-grid">
+    <div class="kpi-card kpi-blue">
+        <div class="kpi-icon">👥</div>
+        <div class="kpi-info">
+            <div class="kpi-value">{{ "{:,}".format(stats.total_students) }}</div>
+            <div class="kpi-label">Total Students</div>
+        </div>
+    </div>
+    <div class="kpi-card kpi-green">
+        <div class="kpi-icon">✅</div>
+        <div class="kpi-info">
+            <div class="kpi-value">{{ stats.placement_rate }}%</div>
+            <div class="kpi-label">Overall Placement Rate</div>
+        </div>
+    </div>
+    <div class="kpi-card kpi-purple">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-info">
+            <div class="kpi-value">₹{{ stats.avg_salary }} LPA</div>
+            <div class="kpi-label">Avg Salary (Placed)</div>
+        </div>
+    </div>
+    <div class="kpi-card kpi-orange">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-info">
+            <div class="kpi-value">₹{{ stats.median_salary }} LPA</div>
+            <div class="kpi-label">Median Salary</div>
+        </div>
+    </div>
+    <div class="kpi-card kpi-teal">
+        <div class="kpi-icon">🤖</div>
+        <div class="kpi-info">
+            <div class="kpi-value">{{ stats.model_metrics.accuracy }}%</div>
+            <div class="kpi-label">Model Accuracy</div>
+        </div>
+    </div>
+    <div class="kpi-card kpi-pink">
+        <div class="kpi-icon">🏅</div>
+        <div class="kpi-info">
+            <div class="kpi-value">{{ stats.model_metrics.salary_r2 }}</div>
+            <div class="kpi-label">Salary R² Score</div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts row 1 -->
+<div class="charts-grid-2">
+    <div class="card chart-card">
+        <h3>📦 Placement by Branch</h3>
+        <canvas id="branchChart" height="280"></canvas>
+    </div>
+    <div class="card chart-card">
+        <h3>🏫 Placement by College Tier</h3>
+        <canvas id="tierChart" height="280"></canvas>
+    </div>
+</div>
+
+<!-- Charts row 2 -->
+<div class="charts-grid-2">
+    <div class="card chart-card">
+        <h3>📚 CGPA vs Placement Rate</h3>
+        <canvas id="cgpaChart" height="280"></canvas>
+    </div>
+    <div class="card chart-card">
+        <h3>💵 Salary Distribution</h3>
+        <canvas id="salaryHistChart" height="280"></canvas>
+    </div>
+</div>
+
+<!-- Charts row 3 -->
+<div class="charts-grid-2">
+    <div class="card chart-card">
+        <h3>🏢 Internship Impact on Placement</h3>
+        <canvas id="internChart" height="280"></canvas>
+    </div>
+    <div class="card chart-card">
+        <h3>⚡ Skill Correlations with Placement</h3>
+        <canvas id="skillCorrChart" height="280"></canvas>
+    </div>
+</div>
+
+<!-- Model metrics -->
+<div class="card metrics-card">
+    <h3>🤖 Model Performance Metrics</h3>
+    <div class="metrics-grid">
+        <div class="metric-item">
+            <div class="metric-val">{{ stats.model_metrics.accuracy }}%</div>
+            <div class="metric-lbl">Test Accuracy</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-val">{{ stats.model_metrics.cv_mean }}% ± {{ stats.model_metrics.cv_std }}%</div>
+            <div class="metric-lbl">5-Fold CV Accuracy</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-val">₹{{ stats.model_metrics.salary_mae }} LPA</div>
+            <div class="metric-lbl">Salary MAE</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-val">{{ stats.model_metrics.salary_r2 }}</div>
+            <div class="metric-lbl">Salary R²</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STATS = {{ stats | tojson }};
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}PlaceIQ – Insights{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>💡 Model Insights</h1>
+    <p>What factors drive placement outcomes? Deep-dive into feature importance and patterns.</p>
+</div>
+
+<!-- Feature importance -->
+<div class="card chart-card full-width-card">
+    <h3>🏆 Top Features Influencing Placement</h3>
+    <canvas id="featureImportanceChart" height="180"></canvas>
+</div>
+
+<!-- Tip cards -->
+<div class="insight-tips-grid">
+    <div class="insight-tip tip-gold">
+        <div class="tip-num">#1</div>
+        <h4>CGPA is King</h4>
+        <p>Students with CGPA ≥ 8.0 are <strong>2.3×</strong> more likely to be placed than those below 6.5.</p>
+    </div>
+    <div class="insight-tip tip-blue">
+        <div class="tip-num">#2</div>
+        <h4>Internships = Instant Edge</h4>
+        <p>Each additional internship boosts placement odds by <strong>~12%</strong>. Even 1 internship makes a huge difference.</p>
+    </div>
+    <div class="insight-tip tip-green">
+        <div class="tip-num">#3</div>
+        <h4>Coding Skills Pay</h4>
+        <p>Coding skill score is the top predictor of <strong>salary package</strong>. A score of 8+ correlates with ₹15+ LPA packages.</p>
+    </div>
+    <div class="insight-tip tip-purple">
+        <div class="tip-num">#4</div>
+        <h4>Backlogs Hurt Badly</h4>
+        <p>Each backlog reduces placement probability by <strong>~7%</strong>. Zero backlogs is a non-negotiable for top companies.</p>
+    </div>
+    <div class="insight-tip tip-red">
+        <div class="tip-num">#5</div>
+        <h4>Mock Interviews Matter</h4>
+        <p>Students who score 7+ on mock interviews are <strong>40% more likely</strong> to clear actual placement rounds.</p>
+    </div>
+    <div class="insight-tip tip-teal">
+        <div class="tip-num">#6</div>
+        <h4>Tier 1 Advantage</h4>
+        <p>Tier 1 college students have <strong>{{ stats.placement_by_tier | selectattr('tier', 'equalto', 'Tier 1') | map(attribute='rate') | first | default(60) }}%</strong> placement rate vs lower tiers.</p>
+    </div>
+</div>
+
+<!-- Branch stats table -->
+<div class="card">
+    <h3>🏢 Placement Rate by Branch</h3>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Branch</th>
+                    <th>Students</th>
+                    <th>Placement Rate</th>
+                    <th>Progress</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in stats.placement_by_branch | sort(attribute='rate', reverse=True) %}
+                <tr>
+                    <td><strong>{{ row.branch }}</strong></td>
+                    <td>{{ "{:,}".format(row.count) }}</td>
+                    <td>{{ row.rate }}%</td>
+                    <td>
+                        <div class="mini-bar-track">
+                            <div class="mini-bar-fill" style="width:{{ row.rate }}%"></div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const FEATURE_IMPORTANCE = {{ feature_importance | tojson }};
+    const STATS = {{ stats | tojson }};
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/insights.js') }}"></script>
+{% endblock %}

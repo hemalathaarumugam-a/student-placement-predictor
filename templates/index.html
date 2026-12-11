@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block title %}PlaceIQ – Job Placement Predictor{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-text">
+        <h1>Know Your <span class="gradient-text">Placement Odds</span></h1>
+        <p>Enter your academic and skill profile. Our AI predicts your placement probability, expected salary, and best-fit job roles.</p>
+    </div>
+</div>
+
+<div class="predict-layout">
+    <!-- ── FORM ── -->
+    <div class="card form-card">
+        <div class="card-header">
+            <h2>📋 Your Profile</h2>
+            <p>Fill in your details for an accurate prediction</p>
+        </div>
+
+        <form id="predictForm">
+            <!-- Academic Info -->
+            <div class="form-section">
+                <h3 class="section-title">🎓 Academic Information</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>CGPA <span class="hint">(0–10)</span></label>
+                        <input type="number" name="cgpa" min="0" max="10" step="0.01" placeholder="e.g. 8.2" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Branch / Department</label>
+                        <select name="branch" required>
+                            {% for b in meta.branches %}
+                            <option value="{{ b }}">{{ b }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>College Tier</label>
+                        <select name="college_tier" required>
+                            {% for t in meta.college_tiers %}
+                            <option value="{{ t }}">{{ t }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" min="18" max="30" placeholder="21" value="21">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender">
+                            {% for g in meta.genders %}
+                            <option value="{{ g }}">{{ g }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Backlogs</label>
+                        <input type="number" name="backlogs" min="0" max="20" placeholder="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Attendance % </label>
+                        <input type="number" name="attendance_percentage" min="0" max="100" step="0.1" placeholder="85" value="85">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="form-section">
+                <h3 class="section-title">💼 Experience & Projects</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Internships Done</label>
+                        <input type="number" name="internships_count" min="0" max="10" placeholder="1" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Projects Built</label>
+                        <input type="number" name="projects_count" min="0" max="20" placeholder="3" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Certifications</label>
+                        <input type="number" name="certifications_count" min="0" max="20" placeholder="2" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Hackathons Participated</label>
+                        <input type="number" name="hackathons_participated" min="0" max="20" placeholder="2" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub Repos</label>
+                        <input type="number" name="github_repos" min="0" max="100" placeholder="5" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn Connections</label>
+                        <input type="number" name="linkedin_connections" min="0" max="5000" placeholder="200" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label>Volunteer Experience</label>
+                        <select name="volunteer_experience">
+                            {% for v in meta.volunteer %}
+                            <option value="{{ v }}">{{ v }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="form-section">
+                <h3 class="section-title">⚡ Skill Scores <span class="hint">(rate 1–10)</span></h3>
+                <div class="skill-sliders">
+                    {% set skills = [
+                        ("coding_skill_score",         "💻 Coding Skill",         "coding"),
+                        ("aptitude_score",             "🧮 Aptitude",             "apt"),
+                        ("communication_skill_score",  "🗣️ Communication",        "comm"),
+                        ("logical_reasoning_score",    "🧩 Logical Reasoning",    "logic"),
+                        ("mock_interview_score",       "🎤 Mock Interview",       "mock"),
+                        ("leadership_score",           "👑 Leadership",           "leader"),
+                        ("extracurricular_score",      "🏆 Extracurricular",      "extra"),
+                    ] %}
+                    {% for name, label, id in skills %}
+                    <div class="slider-row">
+                        <label>{{ label }}</label>
+                        <div class="slider-wrap">
+                            <input type="range" name="{{ name }}" id="{{ id }}" min="1" max="10" step="0.1" value="5"
+                                   oninput="document.getElementById('{{ id }}_val').textContent=parseFloat(this.value).toFixed(1)">
+                            <span class="slider-val" id="{{ id }}_val">5.0</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Lifestyle -->
+            <div class="form-section">
+                <h3 class="section-title">🌙 Daily Habits</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Study Hours / Day</label>
+                        <input type="number" name="study_hours_per_day" min="0" max="16" step="0.5" placeholder="4" value="4">
+                    </div>
+                    <div class="form-group">
+                        <label>Sleep Hours / Day</label>
+                        <input type="number" name="sleep_hours" min="0" max="12" step="0.5" placeholder="7" value="7">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-predict" id="predictBtn">
+                <span class="btn-icon">🔮</span>
+                <span class="btn-text">Predict My Placement</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- ── RESULTS ── -->
+    <div class="results-panel" id="resultsPanel">
+        <div class="results-placeholder">
+            <div class="placeholder-icon">🎯</div>
+            <p>Fill in your profile and click <strong>Predict</strong> to see your placement analysis.</p>
+        </div>
+
+        <!-- Hidden until prediction -->
+        <div id="resultsContent" style="display:none">
+            <!-- Placement probability gauge -->
+            <div class="card result-card">
+                <h3>🎯 Placement Probability</h3>
+                <div class="gauge-wrap">
+                    <canvas id="gaugeChart" width="260" height="150"></canvas>
+                    <div class="gauge-center">
+                        <span id="probPct" class="prob-number">0%</span>
+                        <span id="probLabel" class="prob-label">—</span>
+                    </div>
+                </div>
+                <div class="profile-score-bar">
+                    <span>Profile Strength</span>
+                    <div class="bar-track"><div class="bar-fill" id="profileBar"></div></div>
+                    <span id="profileScore">0</span>/100
+                </div>
+            </div>
+
+            <!-- Salary -->
+            <div class="card result-card">
+                <h3>💰 Expected Salary Package</h3>
+                <div class="salary-display">
+                    <div class="salary-main">
+                        <span id="salaryMain" class="salary-big">—</span>
+                        <span class="salary-unit">LPA</span>
+                    </div>
+                    <div class="salary-range">
+                        Range: <span id="salaryRange">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill radar -->
+            <div class="card result-card">
+                <h3>📡 Skill Radar</h3>
+                <div class="chart-wrap">
+                    <canvas id="radarChart" width="300" height="300"></canvas>
+                </div>
+            </div>
+
+            <!-- Job roles -->
+            <div class="card result-card">
+                <h3>🚀 Best-Fit Job Roles</h3>
+                <div id="jobRoles" class="job-roles-list"></div>
+            </div>
+
+            <!-- Improvement tips -->
+            <div class="card result-card tips-card">
+                <h3>💡 Improvement Tips</h3>
+                <div id="improveTips" class="tips-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}
